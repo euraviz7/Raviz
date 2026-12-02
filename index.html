@@ -1,82 +1,68 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080811">
-  <title>RAVIZ — Links oficiais</title>
-  <meta name="description" content="Encontre as redes oficiais de RAVIZ.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090611">
+  <title>RAVIZ — Official</title>
+  <meta name="description" content="Acesse as redes oficiais de RAVIZ.">
   <style>
-    :root { color-scheme: dark; --purple:#a855f7; --purple-light:#d8b4fe; --purple-deep:#5b21b6; }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; min-height: 100vh; display: grid; place-items: center;
-      overflow: hidden; font-family: Inter, system-ui, Arial, sans-serif; color: #fff;
-      background: radial-gradient(ellipse at 20% 15%, #24134b 0, transparent 38%),
-                  radial-gradient(ellipse at 85% 80%, #35105f 0, transparent 38%), #080811;
-    }
-    .glow { position: fixed; width: 360px; height: 360px; border-radius: 50%;
-      filter: blur(100px); opacity: .22; pointer-events: none; animation: drift 9s ease-in-out infinite alternate; }
-    .glow.one { background: var(--purple); top: -130px; left: -100px; }
-    .glow.two { background: var(--purple-light); bottom: -160px; right: -100px; animation-delay: -4s; }
-    .stars { position: fixed; inset: 0; pointer-events: none; opacity: .45;
-      background-image: radial-gradient(2px 2px at 20% 30%, #fff 50%, transparent 55%),
-        radial-gradient(1px 1px at 70% 20%, #fff 50%, transparent 55%),
-        radial-gradient(2px 2px at 82% 65%, #fff 50%, transparent 55%),
-        radial-gradient(1px 1px at 35% 78%, #fff 50%, transparent 55%),
-        radial-gradient(1px 1px at 55% 52%, #fff 50%, transparent 55%);
-    }
-    main { position: relative; width: min(92vw, 460px); padding: 42px 30px 30px;
-      text-align: center; border: 1px solid #ffffff20; border-radius: 28px;
-      background: linear-gradient(145deg, #ffffff12, #ffffff05);
-      box-shadow: 0 25px 90px #0009, inset 0 1px #ffffff20;
-      backdrop-filter: blur(18px); animation: appear .9s cubic-bezier(.2,.8,.2,1) both; }
-    .avatar { width: 94px; height: 94px; margin: 0 auto 18px; display: grid; place-items: center;
-      border-radius: 28px; font-size: 34px; font-weight: 900; letter-spacing: -3px;
-      color: white; background: linear-gradient(135deg, var(--purple-deep), var(--purple) 65%, var(--purple-light));
-      box-shadow: 0 0 35px #7b5cff70; transform: rotate(-5deg); }
-    h1 { margin: 0; font-size: clamp(38px, 10vw, 54px); letter-spacing: 7px; font-weight: 900;
-      text-shadow: 0 0 25px #9b5cff65; }
-    .tagline { margin: 9px 0 28px; color: #b9b9d0; font-size: 14px; letter-spacing: 2px; }
-    .links { display: grid; gap: 13px; }
-    .link { display: flex; align-items: center; gap: 14px; padding: 16px 18px;
-      border-radius: 15px; text-decoration: none; color: #fff; font-weight: 700;
-      background: #ffffff0c; border: 1px solid #ffffff1b; transition: .25s ease;
-      animation: slideUp .65s both; }
-    .link:nth-child(2) { animation-delay: .12s; }
-    .link:nth-child(3) { animation-delay: .24s; }
-    .link:hover { transform: translateY(-4px) scale(1.015); border-color: #8c78ffb0;
-      background: #ffffff18; box-shadow: 0 10px 30px #805cff25; }
-    .icon { width: 38px; height: 38px; display: grid; place-items: center; flex: 0 0 38px;
-      border-radius: 11px; background: linear-gradient(135deg, #ffffff22, #ffffff08); font-size: 19px; }
-    .link span:nth-child(2) { text-align: left; flex: 1; }
-    .link small { display: block; color: #a7a7bd; font-size: 11px; font-weight: 500; margin-top: 3px; }
-    .arrow { color: #a7a7bd; font-size: 20px; }
-    footer { color: #77778f; font-size: 11px; margin-top: 27px; letter-spacing: 1.5px; }
-    @keyframes appear { from { opacity: 0; transform: translateY(22px) scale(.97); } to { opacity: 1; transform: none; } }
-    @keyframes slideUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: none; } }
-    @keyframes drift { to { transform: translate(70px, 55px) scale(1.18); } }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+    :root{--bg:#090611;--panel:#120d20;--line:rgba(211,180,255,.15);--muted:#a99db9;--purple:#a855f7;--lav:#d8b4fe}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:var(--bg);color:#fff;font-family:'DM Sans',sans-serif;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+    .ambient{position:fixed;width:440px;height:440px;border-radius:50%;filter:blur(120px);opacity:.23;pointer-events:none;animation:float 12s ease-in-out infinite alternate}
+    .a{background:#8b31df;top:-230px;left:calc(50% - 420px)}.b{background:#5b21b6;right:-230px;bottom:-250px;animation-delay:-5s}
+    main{position:relative;width:min(100% - 32px,510px);margin:0 auto;padding:74px 0 30px;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+    .eyebrow{display:flex;align-items:center;gap:9px;color:#c8b4df;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;animation:rise .7s both}
+    .dot{width:7px;height:7px;border-radius:50%;background:#c084fc;box-shadow:0 0 13px #c084fc}
+    .logo{position:relative;margin:27px 0 20px;width:112px;height:112px;border-radius:34px;display:grid;place-items:center;background:linear-gradient(145deg,#c084fc,#7e22ce 55%,#3b0764);box-shadow:0 0 0 8px rgba(168,85,247,.07),0 18px 65px rgba(147,51,234,.35);font:700 58px 'Space Grotesk',sans-serif;letter-spacing:-7px;padding-right:7px;animation:rise .8s .08s both}
+    .logo:after{content:"";position:absolute;inset:-1px;border-radius:35px;border:1px solid rgba(255,255,255,.35);pointer-events:none}.logo img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+    h1{font:700 clamp(45px,12vw,66px)/1 'Space Grotesk',sans-serif;letter-spacing:8px;margin:0 0 12px;padding-left:8px;animation:rise .8s .15s both}
+    .subtitle{margin:0;color:var(--muted);font-size:14px;letter-spacing:.4px;animation:rise .8s .22s both}
+    .rule{width:46px;height:2px;border-radius:9px;background:linear-gradient(90deg,transparent,#c084fc,transparent);margin:30px 0 24px}
+    .section{width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:13px;color:#e9ddf5;font-size:12px;font-weight:700;letter-spacing:1.7px;text-transform:uppercase}
+    .section span:last-child{color:#796b8c;font-size:10px;letter-spacing:1px}
+    .links{width:100%;display:grid;gap:12px}
+    .link{--accent:#a855f7;display:flex;align-items:center;gap:15px;padding:16px 17px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(115deg,rgba(255,255,255,.075),rgba(255,255,255,.025));color:white;text-decoration:none;transition:transform .22s,border-color .22s,background .22s,box-shadow .22s;animation:rise .7s both}
+    .link:nth-child(2){animation-delay:.1s}.link:nth-child(3){animation-delay:.2s}
+    .link:hover{transform:translateY(-4px);border-color:rgba(192,132,252,.65);background:linear-gradient(115deg,rgba(168,85,247,.18),rgba(255,255,255,.045));box-shadow:0 14px 35px rgba(88,28,135,.2)}
+    .symbol{width:46px;height:46px;flex:0 0 46px;border-radius:14px;display:grid;place-items:center;background:rgba(168,85,247,.14);color:#d8b4fe}
+    .symbol svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .copy{flex:1;text-align:left}.copy strong{display:block;font-size:15px;font-weight:700}.copy small{display:block;color:#a99db9;font-size:12px;margin-top:4px}
+    .go{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#bca4d3;background:rgba(255,255,255,.055);font-size:17px}
+    footer{margin-top:34px;color:#71647f;font-size:10px;letter-spacing:2px;text-transform:uppercase}
+    @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes float{to{transform:translate(55px,65px) scale(1.15)}}
+    @media(max-height:700px){main{padding-top:35px}.logo{width:88px;height:88px;font-size:48px;margin:20px 0 16px}.rule{margin:22px 0 18px}}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
   </style>
 </head>
 <body>
-  <div class="glow one"></div><div class="glow two"></div><div class="stars"></div>
+  <div class="ambient a"></div><div class="ambient b"></div>
   <main>
-    <div class="avatar" aria-label="Logo RAVIZ">R</div>
+    <div class="eyebrow"><i class="dot"></i> perfil oficial</div>
+    <div class="logo"><img src="raviz.png" alt="Foto de perfil de RAVIZ"></div>
     <h1>RAVIZ</h1>
-    <p class="tagline">MINHAS REDES OFICIAIS</p>
-    <nav class="links" aria-label="Redes sociais">
+    <p class="subtitle">Minhas redes. Meu espaço.</p>
+    <div class="rule"></div>
+    <div class="section"><span>Conecte-se</span><span>01 — 03</span></div>
+    <nav class="links" aria-label="Redes oficiais">
       <a class="link" href="https://discord.gg/huT2S68gPE" target="_blank" rel="noopener noreferrer">
-        <span class="icon">☁</span><span>Discord<small>Entre na comunidade</small></span><span class="arrow">↗</span>
+        <span class="symbol"><svg viewBox="0 0 24 24"><path d="M8 8.5c2.6-1.3 5.4-1.3 8 0"/><path d="M7 7c-1.7 2.4-2.4 5.2-2.2 8.2 1.6 1.3 3.2 2 4.8 2.3l1-1.5m4.8 0 1 1.5c1.6-.3 3.2-1 4.8-2.3.2-3-.5-5.8-2.2-8.2-1.2-.8-2.4-1.2-3.7-1.4l-.5 1.1m-6.4 0L8 5.6c1.3-.4 2.6-.6 4-.6s2.7.2 4 .6l-.6 1.1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/></svg></span>
+        <span class="copy"><strong>Discord</strong><small>Chega junto na comunidade</small></span><span class="go">↗</span>
       </a>
       <a class="link" href="https://www.youtube.com/@euraviz7" target="_blank" rel="noopener noreferrer">
-        <span class="icon">▶</span><span>YouTube<small>Inscreva-se no canal</small></span><span class="arrow">↗</span>
+        <span class="symbol"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg></span>
+        <span class="copy"><strong>YouTube</strong><small>Vídeos e conteúdos</small></span><span class="go">↗</span>
       </a>
       <a class="link" href="https://www.tiktok.com/@euraviz7" target="_blank" rel="noopener noreferrer">
-        <span class="icon">♪</span><span>TikTok<small>@euraviz7</small></span><span class="arrow">↗</span>
+        <span class="symbol"><svg viewBox="0 0 24 24"><path d="M14 4v10.2a3.8 3.8 0 1 1-3.2-3.75"/><path d="M14 4c.5 2.8 2.2 4.4 5 4.8"/></svg></span>
+        <span class="copy"><strong>TikTok</strong><small>@euraviz7</small></span><span class="go">↗</span>
       </a>
     </nav>
-    <footer>© 2026 RAVIZ · FEITO COM ESTILO</footer>
+    <footer>© 2026 RAVIZ · todos os direitos reservados</footer>
   </main>
 </body>
 </html>
